@@ -2,8 +2,11 @@
 layout: ../../layouts/BlogLayout.astro
 title: How to hide Cash on Delivery on high-value orders in Shopify
 description: Cash on Delivery is where most stores lose money to returns and failed deliveries, and the risk grows with order value. Here is how to hide COD above a cart threshold at Shopify checkout, with no code.
-category: Payments · Guide
 pubDate: 2026-07-31
+updated: 2026-12-24
+video:
+  id: FlRaFfLLta0
+  title: "Hide a payment method with PayShift"
 ---
 
 Cash on Delivery keeps a lot of stores alive, especially in Pakistan and across the region, where many shoppers still prefer to pay when the parcel arrives. But COD is also where most stores quietly lose money. A customer places a large order, changes their mind, and refuses the parcel at the door. You have already paid to ship it out and now you pay again to ship it back, and the product comes home used or damaged.
@@ -27,7 +30,7 @@ For high-value orders, asking the customer to pay upfront filters out the casual
 
 [PayShift](https://apps.shopify.com/payshift) lets you set a rule that hides Cash on Delivery once the cart reaches an amount you choose. Setup takes about two minutes.
 
-1. **Install PayShift** (free) and open it from your Shopify admin.
+1. **Install PayShift**, open it from your Shopify admin and start the 7-day Pro trial. Conditions are part of Pro ($3.99/month).
 2. **Create a new rule** and choose **Hide**.
 3. **Select Cash on Delivery** as the method to hide.
 4. **Add a condition:** cart total is greater than your threshold, for example 10,000.
@@ -51,4 +54,4 @@ PayShift handles all of these with the same simple rule builder, and it works fo
 
 If you would like a hand setting the rule up, just message us and we will build it for you, free.
 
-[Get PayShift, free →](https://apps.shopify.com/payshift)
+[Install PayShift](https://apps.shopify.com/payshift)

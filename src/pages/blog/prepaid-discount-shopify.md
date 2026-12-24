@@ -2,8 +2,11 @@
 layout: ../../layouts/BlogLayout.astro
 title: How to offer a discount for prepaid orders in Shopify
 description: Want fewer Cash on Delivery orders? Reward customers who pay upfront with a small discount. Here is how to give a prepaid discount based on the payment method chosen, and announce it across your store.
-category: Payments · Guide
 pubDate: 2026-10-02
+updated: 2026-12-24
+video:
+  id: aVUbDPePxYY
+  title: "Give a prepaid discount with ChargeIt"
 ---
 
 If Cash on Delivery makes up a large share of your orders, you know the cost: refused parcels, return shipping, and cash that takes weeks to reach your account. The most effective fix isn't to remove COD, which many customers still rely on. It's to give them a good reason to pay upfront instead.
@@ -24,11 +27,11 @@ The discount can be modest. A few percent, or a small fixed amount, is often eno
 
 [ChargeIt](/products/chargeit) applies a fee or a discount based on the payment method the customer picks.
 
-1. **Install ChargeIt** (free) and open it from your Shopify admin.
+1. **Install ChargeIt** and open it from your Shopify admin. The free plan includes one rule and up to 250 orders a month.
 2. **Turn on the payment method selector** for your cart page, so shoppers choose how they'll pay before checkout.
 3. **Create a rule,** or start from a template.
 4. **Choose your prepaid methods,** for example card payments.
-5. **Set the discount:** a percentage or a fixed amount, flat or tiered by cart subtotal.
+5. **Set the discount:** a percentage or a fixed amount, or tiers by cart subtotal on the Growth plan.
 6. **Name the discount line,** for example "Prepaid discount", so customers see what they've saved.
 7. **Save.**
 
@@ -42,7 +45,7 @@ A discount only changes behaviour if people know about it before they reach the 
 
 Work it out from your own numbers. Compare what an average refused COD order costs you, including return shipping and any lost stock, with the discount you'd give on a prepaid order. If the discount costs less than the losses it prevents, it pays for itself. Start small, watch how many customers switch, and adjust.
 
-You can also:
+You can also go further on a paid plan. The first two need Growth ($7.99/month), and the third needs Starter ($4.99/month):
 
 - **Tier the discount** by cart subtotal, giving a bigger saving on larger orders, where a refused COD parcel hurts most
 - **Limit it by country,** if COD is only a problem in some markets
@@ -50,4 +53,4 @@ You can also:
 
 If you'd like help setting up your prepaid discount, message us and we'll build the rule for you, free.
 
-[Get ChargeIt, free →](https://apps.shopify.com/chargeit)
+[Install ChargeIt](https://apps.shopify.com/chargeit)

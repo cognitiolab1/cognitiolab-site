@@ -1,0 +1,28 @@
+---
+// Loads the YouTube player only after a click.
+const { id, title, poster = `https://i.ytimg.com/vi/${id}/maxresdefault.jpg` } = Astro.props;
+---
+<div class="video-card">
+  <button type="button" class="video" data-video={id} data-title={title} aria-label={`Play video: ${title}`}>
+    <img src={poster} alt="" loading="lazy" width="1280" height="720" />
+    <span class="play-btn" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span>
+  </button>
+  <p class="video-title">{title}</p>
+</div>
+
+<script>
+  document.querySelectorAll<HTMLButtonElement>('[data-video]').forEach((button) => {
+    button.addEventListener('click', () => {
+      const box = document.createElement('div');
+      box.className = 'video';
+      const frame = document.createElement('iframe');
+      frame.src = `https://www.youtube-nocookie.com/embed/${button.dataset.video}?autoplay=1&rel=0`;
+      frame.title = button.dataset.title || 'Video';
+      frame.allow = 'autoplay; encrypted-media; picture-in-picture';
+      frame.allowFullscreen = true;
+      box.append(frame);
+      button.replaceWith(box);
+      frame.focus();
+    });
+  });
+</script>

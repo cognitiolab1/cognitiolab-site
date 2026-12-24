@@ -2,7 +2,6 @@
 layout: ../../layouts/BlogLayout.astro
 title: How to give VIP customers early access to a product launch on Shopify
 description: Reward your best customers with first pick of a new launch. Here is how to show a coming-soon placeholder to everyone while VIPs shop early through a secret link, a passcode or a customer tag.
-category: Access control · Guide
 pubDate: 2026-10-02
 ---
 
@@ -56,4 +55,4 @@ The same approach works for members-only collections, private sales and pre-orde
 
 If you'd like help setting up your first early-access launch, message us and we'll build the rule for you, free.
 
-[Get GateKeeper, free →](https://apps.shopify.com/gatekeeper-6)
+[Install GateKeeper](https://apps.shopify.com/gatekeeper-6)

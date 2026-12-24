@@ -1,42 +1,35 @@
 ---
+import { apps, supportEmail, whatsapp } from '../data/apps.js';
 ---
-<footer>
+<footer class="footer">
   <div class="wrap">
     <div class="foot-grid">
       <div class="foot-brand">
         <a href="/" class="logo">
-          <img src="/assets/logo-avatar.png" alt="CognitioLab" width="30" height="30" />
+          <img src="/assets/logo-avatar.png" alt="" width="32" height="32" loading="lazy" />
           CognitioLab
         </a>
         <p>Focused Shopify apps that solve real merchant problems.</p>
       </div>
       <div class="foot-col">
-        <h4>Apps</h4>
-        <a href="/products/payshift">PayShift</a>
-        <a href="/products/routify">Routify</a>
-        <a href="/products/gatekeeper">GateKeeper</a>
-        <a href="/products/chargeit">ChargeIt</a>
+        <h2>Apps</h2>
+        {apps.map((a) => <a href={`/products/${a.slug}`}>{a.name}</a>)}
       </div>
       <div class="foot-col">
-        <h4>Company</h4>
-        <a href="/blog">Blog</a>
-        <a href="/#contact">Contact</a>
-        <a href="mailto:cognitiolab1@gmail.com">Support</a>
+        <h2>Help</h2>
+        <a href={whatsapp}>WhatsApp</a>
+        <a href={`mailto:${supportEmail}`}>Email support</a>
+        <a href="/blog">Guides</a>
+        <a href="https://www.youtube.com/@Cognitio_Labs">Video guides</a>
+      </div>
+      <div class="foot-col">
+        <h2>Company</h2>
+        <a href="https://www.linkedin.com/company/cognitiolabs">LinkedIn</a>
+        <a href="https://x.com/cognitiolab">X</a>
         <a href="/privacy">Privacy</a>
         <a href="#" data-cookie-settings>Cookie settings</a>
       </div>
-      <div class="foot-col">
-        <h4>Follow</h4>
-        <a href="https://x.com/cognitiolab">X (Twitter)</a>
-        <a href="https://www.linkedin.com/company/cognitiolabs">LinkedIn</a>
-      </div>
     </div>
-    <div class="foot-bottom">
-      <span>© 2026 CognitioLab. All rights reserved.</span>
-      <div class="social">
-        <a href="https://x.com/cognitiolab">X</a>
-        <a href="https://www.linkedin.com/company/cognitiolabs">LinkedIn</a>
-      </div>
-    </div>
+    <p class="foot-bottom">© 2026 CognitioLab</p>
   </div>
 </footer>

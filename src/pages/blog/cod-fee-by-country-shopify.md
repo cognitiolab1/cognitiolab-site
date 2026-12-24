@@ -2,8 +2,8 @@
 layout: ../../layouts/BlogLayout.astro
 title: How to charge a Cash on Delivery fee only in certain countries on Shopify
 description: Selling across borders? Courier charges and refusal rates differ from one market to the next. Here is how to charge a COD fee only where it makes sense, or a different fee in each country.
-category: Payments · Guide
 pubDate: 2026-11-02
+updated: 2026-12-24
 ---
 
 If you sell in more than one country, Cash on Delivery rarely costs the same everywhere. One courier charges a collection fee and another doesn't. In one market COD is what most customers expect, and in another hardly anyone uses it. A single fee for every country will be wrong somewhere.
@@ -22,9 +22,9 @@ You'll usually end up with three groups: countries that need a fee, countries th
 
 ## How to set it up with ChargeIt
 
-[ChargeIt](/products/chargeit) can limit any rule by country, so a fee only applies where you want it.
+[ChargeIt](/products/chargeit) can limit a rule by country, so a fee only applies where you want it. Country limits are part of the Growth plan ($7.99/month), which has a 15-day free trial.
 
-1. **Install ChargeIt** (free) and open it from your Shopify admin.
+1. **Install ChargeIt**, open it from your Shopify admin and start the Growth trial.
 2. **Turn on the payment method selector** for your cart page.
 3. **Create a rule** and choose Cash on Delivery as the payment method.
 4. **Set the fee** as a fixed amount or a percentage, and name the fee line.
@@ -50,4 +50,4 @@ Not sure which approach suits your store? Our comparison of [a COD fee and a pre
 
 If you'd like help setting up your rules, message us and we'll build them for you, free.
 
-[Get ChargeIt, free →](https://apps.shopify.com/chargeit)
+[Install ChargeIt](https://apps.shopify.com/chargeit)

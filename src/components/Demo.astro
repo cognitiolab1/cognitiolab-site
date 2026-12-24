@@ -1,0 +1,27 @@
+---
+// A small working example. Each option sets data-view on the root, and
+// elements with data-when="view1 view2" show only in those views.
+const { label, options, note = 'Example with made-up data' } = Astro.props;
+---
+<div class="demo" data-demo data-view={options[0].id}>
+  <div class="demo-options" role="group" aria-label={label}>
+    {options.map((o, i) => (
+      <button type="button" data-set={o.id} aria-pressed={i === 0 ? 'true' : 'false'}>{o.label}</button>
+    ))}
+  </div>
+  <div class="demo-stage"><slot /></div>
+  <p class="demo-note">{note}</p>
+</div>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-demo]').forEach((demo) => {
+    const buttons = Array.from(demo.querySelectorAll<HTMLButtonElement>('[data-set]'));
+    const parts = Array.from(demo.querySelectorAll<HTMLElement>('[data-when]'));
+    const set = (view: string) => {
+      demo.dataset.view = view;
+      buttons.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.set === view)));
+      parts.forEach((p) => { p.hidden = !p.dataset.when!.split(' ').includes(view); });
+    };
+    buttons.forEach((b) => b.addEventListener('click', () => set(b.dataset.set!)));
+  });
+</script>

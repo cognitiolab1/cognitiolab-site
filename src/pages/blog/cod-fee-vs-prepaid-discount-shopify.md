@@ -2,8 +2,11 @@
 layout: ../../layouts/BlogLayout.astro
 title: "COD fee or prepaid discount: which should your Shopify store use?"
 description: Both move shoppers away from Cash on Delivery, but they work in different ways and suit different stores. Here is how to compare them, and when to use both.
-category: Payments · Guide
 pubDate: 2026-11-02
+updated: 2026-12-24
+video:
+  id: eRGdzHgWLxo
+  title: "Set up a COD fee and a prepaid discount together"
 ---
 
 There are two common ways to reduce the cost of Cash on Delivery on a Shopify store. You can charge a fee on COD orders, or give a discount on prepaid ones. Both make paying upfront the better deal, but they feel very different to a customer and they affect your margin in different ways.
@@ -56,7 +59,7 @@ A fee and a discount aren't mutually exclusive. Used together, even small amount
 
 ## How to try either one
 
-[ChargeIt](/products/chargeit) handles both from the same app, so you can start with one and add the other later. It's free to install, and you can limit any rule by country, cart value, customer type, tags or products.
+[ChargeIt](/products/chargeit) handles both from the same app, so you can start with one and add the other later. The free plan covers one fee or one discount. Running both together needs Starter ($4.99/month), and limiting a rule by country, cart value, customer type, tags or products needs Growth ($7.99/month).
 
 - To charge for COD, follow our guide on [adding a Cash on Delivery fee](/blog/add-cash-on-delivery-fee-shopify).
 - To reward paying upfront, follow our guide on [offering a discount for prepaid orders](/blog/prepaid-discount-shopify).
@@ -64,4 +67,4 @@ A fee and a discount aren't mutually exclusive. Used together, even small amount
 
 If you'd like help choosing or setting up a rule, message us and we'll build it for you, free.
 
-[Get ChargeIt, free →](https://apps.shopify.com/chargeit)
+[Install ChargeIt](https://apps.shopify.com/chargeit)

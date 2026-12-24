@@ -1,0 +1,92 @@
+---
+import ProductLayout from '../../layouts/ProductLayout.astro';
+
+const a = '/assets/buy-at-your-price';
+const page = {
+  slug: 'buy-at-your-price',
+  title: 'Buy At Your Price: pay what you want and donations on Shopify | CognitioLab',
+  description: 'Let shoppers name their own price or donation amount on your Shopify product page, inside a minimum and maximum you set. Free to install.',
+  schemaDescription: 'Let shoppers name their own price or donation amount on Shopify, inside a minimum and maximum you set.',
+  h1: 'Let shoppers name their own price',
+  lead: 'Add a price box to your product page for pay-what-you-want products or donations. You set the minimum and the maximum.',
+  video: { id: 'pkUa_wCGyPg', title: 'Buy At Your Price: let customers name their price', poster: `${a}/hero.webp` },
+  images: [
+    { src: `${a}/range.webp`, alt: 'A price below the minimum shows the shopper a message' },
+    { src: `${a}/price-setup.webp`, alt: 'Suggested, minimum and maximum price on a rule' },
+    { src: `${a}/products.webp`, alt: 'Choosing which products get a price box' },
+    { src: `${a}/audience.webp`, alt: 'Choosing which customers and countries see the price box' },
+    { src: `${a}/widget-styles.webp`, alt: 'Six widget styles' },
+    { src: `${a}/split-style.webp`, alt: 'Split style with the minimum and maximum beside the price' },
+    { src: `${a}/words-languages.webp`, alt: 'Custom label and messages with translations' },
+  ],
+  demo: {
+    title: 'Type a price',
+    text: 'This example lamp has a minimum of $40 and a maximum of $80. Try $20 or $100 to see what your shoppers would see.',
+  },
+  features: [
+    { h: 'Your limits', p: 'Set a suggested price, a minimum and a maximum on each rule.' },
+    { h: 'Clear messages', p: 'Shoppers see why an amount is too low or too high, in your own words.' },
+    { h: 'The products you pick', p: 'Selected products, variants, tags, collections or the whole store.' },
+    { h: 'The shoppers you pick', p: 'Everyone, guests, signed-in customers, tagged customers or certain countries.' },
+    { h: 'Donation wording', p: 'Switch the wording from prices to donations for a fundraiser.' },
+    { h: 'Six widget styles', p: 'Match your colours, and translate the label and messages.' },
+  ],
+  steps: [
+    { h: 'Install the app', p: 'Then turn on the price box in your theme editor.' },
+    { h: 'Create a price rule', p: 'Set the suggested, minimum and maximum price, and choose the products.' },
+    { h: 'Pick a style', p: 'Choose one of six styles and check it on your product page.' },
+  ],
+  uses: [
+    { h: 'Fundraisers', p: 'Let donors choose an amount instead of offering a few fixed ones.' },
+    { h: 'Creators', p: 'Sell music, art or downloads for whatever each fan wants to pay.' },
+    { h: 'Clearance and samples', p: 'Let shoppers offer a price, and never go below your minimum.' },
+  ],
+  plans: [
+    { name: 'Free', amount: '0', price: '$0', note: 'Every feature is included', lines: [['Price rules', 'Yes'], ['Donation wording', 'Yes'], ['Widget styles', '6'], ['Translations', 'Yes'], ['Support from the makers', 'Yes']] },
+  ],
+  plansNote: 'There are no paid plans.',
+  faqs: [
+    { q: 'What happens if someone types a price that’s too low?', a: 'They see your message, and you choose what happens next: block the amount until it’s valid, or adjust it to your minimum at checkout.' },
+    { q: 'Can I still sell at the normal price?', a: 'Yes. You can let shoppers leave the box empty and pay the listed price, or require them to enter an amount.' },
+    { q: 'Can I use it for donations?', a: 'Yes. Turn on donation wording and set a suggested amount.' },
+    { q: 'Can I show it only to some customers?', a: 'Yes. Show the price box to guests, signed-in customers, customers with certain tags, or shoppers in certain countries.' },
+    { q: 'Can I translate it?', a: 'You can translate the label and the messages for each language your store sells in.' },
+    { q: 'Is Buy At Your Price free?', a: 'Yes, it’s free to install and use.' },
+  ],
+  closing: 'Set your range and let shoppers decide',
+};
+---
+<ProductLayout {...page}>
+  <div slot="demo" class="demo">
+    <div class="mock">
+      <div class="mock-head"><span>Handmade Lamp</span><span>Listed at $60.00</span></div>
+      <label class="mock-field" for="own-price">Name your price</label>
+      <div class="price-field"><span aria-hidden="true">$</span><input id="own-price" type="text" inputmode="decimal" value="45" autocomplete="off" aria-describedby="own-price-note" /></div>
+      <p class="mock-message" id="own-price-note" aria-live="polite">Suggested $50, minimum $40, maximum $80</p>
+      <div class="mock-button" id="own-price-button">Add to cart for $45.00</div>
+    </div>
+    <p class="demo-note">Example with made-up data</p>
+  </div>
+</ProductLayout>
+
+<script>
+  const MIN = 40;
+  const MAX = 80;
+  const input = document.getElementById('own-price') as HTMLInputElement;
+  const note = document.getElementById('own-price-note')!;
+  const button = document.getElementById('own-price-button')!;
+  input.addEventListener('input', () => {
+    const text = input.value.trim();
+    const value = Number(text);
+    const valid = /^\d+(\.\d{1,2})?$/.test(text);
+    let message = `Suggested $50, minimum $${MIN}, maximum $${MAX}`;
+    if (text && !valid) message = 'Please enter an amount, such as 45 or 45.50.';
+    else if (text && value < MIN) message = `Please enter at least $${MIN}.`;
+    else if (value > MAX) message = `Please enter no more than $${MAX}.`;
+    const ok = valid && value >= MIN && value <= MAX;
+    note.textContent = message;
+    note.classList.toggle('bad', Boolean(text) && !ok);
+    button.classList.toggle('is-off', !ok);
+    button.textContent = ok ? `Add to cart for $${value.toFixed(2)}` : 'Add to cart';
+  });
+</script>

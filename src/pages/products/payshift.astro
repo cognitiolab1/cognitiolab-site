@@ -1,217 +1,94 @@
 ---
-import Base from '../../layouts/Base.astro';
-import MediaGallery from '../../components/MediaGallery.astro';
+import ProductLayout from '../../layouts/ProductLayout.astro';
+import Demo from '../../components/Demo.astro';
 
-const title = 'PayShift: Hide, reorder & rename payment methods on Shopify | CognitioLab';
-const description = 'PayShift lets Shopify merchants hide, reorder, and rename payment and shipping methods at checkout with simple rules. Free to install.';
-
-const appSchema = {
-  "@context": "https://schema.org",
-  "@type": "SoftwareApplication",
-  "name": "PayShift",
-  "alternateName": "PayShift Hide Payment Shipping",
-  "applicationCategory": "BusinessApplication",
-  "operatingSystem": "Shopify",
-  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
-  "aggregateRating": { "@type": "AggregateRating", "ratingValue": "5", "reviewCount": "4" },
-  "description": "Hide, reorder, and rename payment and shipping methods at Shopify checkout.",
-};
-
-const video = { id: 'dQga27FV3j8', title: 'PayShift: customize your Shopify checkout' };
-const images = [
-  { src: '/assets/payshift/payshift-1.png', alt: 'PayShift: customize your Shopify checkout' },
-  { src: '/assets/payshift/payshift-2.png', alt: 'Hide, rename and reorder payment methods from a clean rules dashboard' },
-  { src: '/assets/payshift/payshift-3.png', alt: 'PayShift feature overview' },
-  { src: '/assets/payshift/payshift-4.png', alt: 'PayShift rule configuration' },
-  { src: '/assets/payshift/payshift-5.png', alt: 'PayShift conditions and targeting' },
-  { src: '/assets/payshift/payshift-6.png', alt: 'PayShift checkout result' },
-];
-
-const faqs = [
-  { q: 'Do I need to edit code or my theme?', a: 'No. Everything is done from the PayShift dashboard. Create a rule and it appears at checkout instantly, with no theme edits and no developer needed.' },
-  { q: 'Can I rename a payment gateway label?', a: 'Yes. Rename any payment method to a clearer name your customers recognise, for example showing "JazzCash" instead of a generic gateway label like "Online Payment Options."' },
-  { q: 'Can I hide a payment method based on the cart?', a: 'Yes. Hide methods based on conditions such as cart total, country, products, or the shipping method selected, for example hiding Cash on Delivery for high-value orders.' },
-  { q: 'Does PayShift work for shipping methods too?', a: 'Yes. The same hide, rename, and reorder rules apply to shipping methods, so you can tidy up your delivery options the same way you tidy up payments.' },
-  { q: 'Is PayShift free?', a: 'PayShift has a free plan with unlimited hide, rename, and reorder rules for payment and shipping methods, applied to all checkouts. To apply rules only when conditions match, Pro is $3.99/month or $34/year, with a 7-day free trial.' },
-  { q: 'Is the PayShift admin available in other languages?', a: 'Yes. You can use the PayShift admin in English, Spanish, French, German, Portuguese (Brazil), Italian, Arabic, or Turkish.' },
-  { q: 'What if I need help setting up a rule?', a: "Message us and we'll build the rule for you, free. You reach the people who made the app, usually within minutes." },
-];
-const faqSchema = {
-  "@context": "https://schema.org",
-  "@type": "FAQPage",
-  "mainEntity": faqs.map((f) => ({ "@type": "Question", "name": f.q, "acceptedAnswer": { "@type": "Answer", "text": f.a } })),
+const a = '/assets/payshift';
+const page = {
+  slug: 'payshift',
+  title: 'PayShift: hide, rename and reorder payment methods on Shopify | CognitioLab',
+  description: 'Hide, rename and reorder payment and shipping methods at Shopify checkout by cart value, country, city, postcode, products and more. Free plan, Pro $3.99/month.',
+  schemaDescription: 'Hide, rename and reorder payment and shipping methods at Shopify checkout.',
+  h1: 'Choose which payment and shipping methods each shopper sees',
+  lead: 'Hide, rename and reorder checkout methods with rules based on cart value, country, city, postcode, products and more. No code.',
+  video: { id: '3QlRd2BBiWM', title: 'PayShift: hide, rename and reorder checkout methods', poster: `${a}/intro.webp` },
+  images: [
+    { src: `${a}/payment-methods.webp`, alt: 'List of payment rules in the PayShift dashboard' },
+    { src: `${a}/shipping-methods.webp`, alt: 'List of shipping rules in the PayShift dashboard' },
+    { src: `${a}/hide-by-shipping.webp`, alt: 'Rule that hides Cash on Delivery when Free Shipping is chosen' },
+    { src: `${a}/and-or-logic.webp`, alt: 'Payment rule builder with AND / OR conditions' },
+    { src: `${a}/sidekick.webp`, alt: 'Asking Shopify Sidekick to build a PayShift rule' },
+  ],
+  demo: {
+    title: 'One checkout, three shoppers',
+    text: 'This example store delivers locally. It holds back express buttons until there’s an address, hides the standard rate when local delivery is available, and takes cash only inside its delivery area. Switch between shoppers to see the rules work.',
+  },
+  fresh: {
+    title: 'New in PayShift',
+    items: [
+      { h: 'Hold back express buttons until there’s an address', p: 'Hide Apple Pay, Google Pay and Shop Pay until the shopper enters a shipping address, then bring them back.' },
+      { h: 'React to the delivery options on offer', p: 'Hide one rate when another is available, such as a fallback rate whenever local delivery is offered.' },
+      { h: 'Paste a whole list of cities or postcodes', p: 'Offer Cash on Delivery or a local rate only in the places you choose. One condition can hold the full list.' },
+      { h: 'Rules for gift card orders', p: 'Hide pay on delivery when the cart holds only gift cards, or leave those orders out of another rule.' },
+    ],
+  },
+  features: [
+    { h: 'Rename methods', p: 'Show “JazzCash” instead of “Online Payment Options”, or give a delivery option a clearer name.' },
+    { h: 'Hide methods', p: 'Take a payment or shipping method away from every checkout, or only when your conditions match.' },
+    { h: 'Reorder methods', p: 'Put the option you want shoppers to choose at the top of the list.' },
+    { h: 'Match payment to delivery', plan: 'Pro', p: 'Show or hide payment methods based on the shipping method the shopper picked.' },
+    { h: 'Combine conditions', plan: 'Pro', p: 'Join cart, customer, product and location conditions with AND / OR logic.' },
+    { h: 'Ask Shopify Sidekick', p: 'Describe the rule in your own words. Sidekick fills in the form, and you check it and save.' },
+  ],
+  steps: [
+    { h: 'Install PayShift', p: 'Open it from your Shopify admin. There’s nothing to change in your theme.' },
+    { h: 'Pick a method', p: 'Choose the payment or shipping method, then hide, rename or reorder it.' },
+    { h: 'Add conditions and save', p: 'Leave conditions empty to apply the rule to every checkout. It goes live when you save.' },
+  ],
+  uses: [
+    { h: 'Stores with a local gateway', p: 'Swap a generic gateway label for the name your customers already know.' },
+    { h: 'Stores that take cash on delivery', p: 'Hide it on high-value orders, or keep it to the cities where it works for you.' },
+    { h: 'Stores that deliver locally', p: 'Show the right delivery and payment options inside and outside your delivery area.' },
+    { h: 'Stores that sell abroad', p: 'Show each country only the methods that make sense there.' },
+  ],
+  videos: [
+    { id: 'FlRaFfLLta0', title: 'Hide a payment method' },
+    { id: 'ZN696xLJML4', title: 'Rename a shipping method' },
+    { id: 'nQS-WI-ORzA', title: 'Build rules with AND / OR logic' },
+  ],
+  quote: { text: 'Life saver.', by: 'SH Collection, Pakistan, on the Shopify App Store' },
+  plans: [
+    { name: 'Free', amount: '0', price: '$0', note: 'For rules that apply to every checkout', lines: [['Hide, rename and reorder rules', 'Unlimited'], ['Payment methods', 'Yes'], ['Shipping methods', 'Yes'], ['Conditions', 'No'], ['Live chat and WhatsApp', 'Yes']] },
+    { name: 'Pro', amount: '3.99', price: '$3.99', per: '/month', note: 'For rules that apply only when conditions match', lines: [['Everything in Free', 'Yes'], ['Conditions', 'Unlimited'], ['AND / OR logic', 'Yes'], ['Free trial', '7 days'], ['Paid yearly', '$34']] },
+  ],
+  plansNote: 'Prices are in US dollars and billed through Shopify.',
+  faqs: [
+    { q: 'Do I need to edit code or my theme?', a: 'No. You build rules in the PayShift dashboard, and they apply at checkout once you save.' },
+    { q: 'Can I hide Apple Pay, Google Pay and Shop Pay until the shopper enters an address?', a: 'Yes, on Pro. Add a payment rule with the condition “Shipping address entered” set to false. Until there’s an address, those methods are hidden from both the express buttons and the payment list. They come back once an address is entered.' },
+    { q: 'Are there payment methods PayShift can’t hide?', a: 'Yes. If your store is based in the US or Canada and isn’t on Shopify Plus, Shopify doesn’t let apps hide, rename or reorder credit card payments, and express wallets can be affected too. Methods such as Cash on Delivery and bank deposit still work.' },
+    { q: 'Can I offer Cash on Delivery only in certain cities?', a: 'Yes, on Pro. Add a condition on the shipping city or postcode and paste in your list. Include the common spellings of each city, because shoppers type it themselves.' },
+    { q: 'Does it work for shipping methods too?', a: 'Yes. You can hide, rename and reorder shipping methods the same way as payment methods.' },
+    { q: 'Is PayShift free?', a: 'There’s a free plan with unlimited rules that apply to every checkout. Pro adds conditions for $3.99/month or $34/year, with a 7-day free trial.' },
+    { q: 'Which languages is the PayShift admin in?', a: 'English, Spanish, French, German, Portuguese (Brazil), Italian, Arabic and Turkish.' },
+    { q: 'What if I need help with a rule?', a: 'Message us and we’ll build the rule with you, free. You talk to the people who made the app.' },
+  ],
+  closing: 'Tidy up your checkout today',
 };
 ---
-<Base title={title} description={description} navCta={{ label: 'Install free', href: 'https://apps.shopify.com/payshift' }}>
-  <script type="application/ld+json" slot="head" set:html={JSON.stringify(appSchema)} />
-  <script type="application/ld+json" slot="head" set:html={JSON.stringify(faqSchema)} />
-
-  <header class="prod-hero">
-    <div class="wrap prod-hero-grid">
-      <div>
-        <a href="/#apps" class="back-link">← All apps</a>
-        <div class="app-ico"><img src="/assets/payshift/payshift-avatar.png" alt="PayShift" width="62" height="62" /></div>
-        <div class="prod-badge"><span class="tag tag-live">Live on the App Store</span></div>
-        <h1>Control your checkout payment &amp; shipping methods.</h1>
-        <p class="lead">PayShift lets you hide, reorder, and rename payment and shipping methods at checkout, with rules based on cart value, location, products, and more. No code required.</p>
-        <div class="hero-cta">
-          <a href="https://apps.shopify.com/payshift" class="btn btn-primary">Install free</a>
-          <a href="mailto:cognitiolab1@gmail.com" class="text-link">Need help setting up? →</a>
-        </div>
-      </div>
-      <MediaGallery video={video} images={images} />
+<ProductLayout {...page}>
+  <Demo slot="demo" label="Choose a shopper" options={[{ id: 'none', label: 'No address yet' }, { id: 'local', label: 'Inside the delivery area' }, { id: 'far', label: 'Outside it' }]}>
+    <div class="mock" aria-live="polite">
+      <div class="mock-head"><span>Express checkout</span></div>
+      <div class="wallets-empty" data-when="none">Hidden until there’s an address</div>
+      <div class="wallets" data-when="local far" hidden><span>Shop Pay</span><span>Apple Pay</span><span>Google Pay</span></div>
+      <p class="mock-label">Delivery</p>
+      <div class="mock-row" data-when="none"><div>Enter an address to see delivery options</div></div>
+      <div class="mock-row" data-when="local" hidden><span class="radio on"></span><div><b>Local delivery</b></div><em>$5.00</em></div>
+      <div class="mock-row off" data-when="local" hidden><span class="radio"></span><div><b>Standard shipping</b><small>Local delivery is available</small></div><em class="warn">Hidden</em></div>
+      <div class="mock-row" data-when="far" hidden><span class="radio on"></span><div><b>Standard shipping</b></div><em>$12.00</em></div>
+      <p class="mock-label">Payment</p>
+      <div class="mock-row"><span class="radio on"></span><div><b>Credit card</b></div></div>
+      <div class="mock-row" data-when="none local"><span class="radio"></span><div><b>Cash on Delivery</b></div></div>
+      <div class="mock-row off" data-when="far" hidden><span class="radio"></span><div><b>Cash on Delivery</b><small>Outside the delivery area</small></div><em class="warn">Hidden</em></div>
     </div>
-  </header>
-
-  <section class="feat-list">
-    <div class="wrap">
-      <div class="head-row"><div><h2>What PayShift does</h2><p>Three simple rule types, endless combinations.</p></div></div>
-      <div class="feat-grid">
-        <div class="feat">
-          <div class="feat-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14"/><path d="m5 12 7 7 7-7"/></svg></div>
-          <div><h3>Rename methods</h3><p>Turn a confusing gateway label into a name customers trust, like showing "JazzCash" instead of "Online Payment Options." The fastest win at checkout.</p></div>
-        </div>
-        <div class="feat">
-          <div class="feat-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9.9 4.24A9 9 0 1 0 20 12"/><path d="M1 1l22 22"/></svg></div>
-          <div><h3>Hide methods by rules</h3><p>Hide Cash on Delivery over a cart value, restrict a method by country, or hide a payment option when a certain shipping method is chosen. You set the condition; PayShift enforces it.</p></div>
-        </div>
-        <div class="feat">
-          <div class="feat-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4v16"/><path d="m3 8 4-4 4 4"/><path d="M17 20V4"/><path d="m21 16-4 4-4-4"/></svg></div>
-          <div><h3>Reorder methods</h3><p>Put your preferred payment or shipping option first, so the choice you want customers to make is the one they see at the top.</p></div>
-        </div>
-        <div class="feat">
-          <div class="feat-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16v4H4z"/><path d="M4 12h10v4H4z"/><path d="M4 20h6"/></svg></div>
-          <div><h3>Works for shipping too</h3><p>The same hide, rename, and reorder rules apply to shipping methods, so you can clean up your delivery options exactly the way you clean up payments.</p></div>
-        </div>
-        <div class="feat">
-          <div class="feat-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v4"/><path d="M12 18v4"/><path d="m4.9 4.9 2.8 2.8"/><path d="m16.3 16.3 2.8 2.8"/><circle cx="12" cy="12" r="4"/></svg></div>
-          <div><h3>No code, live instantly</h3><p>Build a rule in the dashboard and it's active at checkout right away. No theme edits, no developer, no waiting.</p></div>
-        </div>
-        <div class="feat">
-          <div class="feat-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></div>
-          <div><h3>We'll set it up for you</h3><p>Not sure how to build a rule? Message us and we'll configure it for you, free. Real help from the people who made the app.</p></div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="steps">
-    <div class="wrap">
-      <div class="head-row"><div><h2>Live in three steps</h2><p>No code, no theme edits, no waiting.</p></div></div>
-      <div class="steps-grid">
-        <div class="step">
-          <div class="step-num">1</div>
-          <h3>Install PayShift</h3>
-          <p>Add PayShift to your store for free and open it right from your Shopify admin. Nothing to configure in your theme.</p>
-        </div>
-        <div class="step">
-          <div class="step-num">2</div>
-          <h3>Create a rule</h3>
-          <p>Choose whether to hide, rename, or reorder a method, then pick the payment or shipping option you want to change.</p>
-        </div>
-        <div class="step">
-          <div class="step-num">3</div>
-          <h3>Set conditions &amp; save</h3>
-          <p>Add any conditions (cart value, country, products) and save. Your rule is live at checkout instantly.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="usecases">
-    <div class="wrap">
-      <div class="head-row"><div><h2>Who PayShift is for</h2><p>Real problems merchants solve with a single rule.</p></div></div>
-      <div class="uc-grid">
-        <div class="uc">
-          <h3><span class="uc-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14"/><path d="m5 12 7 7 7-7"/></svg></span>Stores using local gateways</h3>
-          <p>Rename a confusing gateway label to a name customers instantly trust, like showing "JazzCash" instead of "Online Payment Options," so shoppers don't hesitate at checkout.</p>
-        </div>
-        <div class="uc">
-          <h3><span class="uc-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9.9 4.24A9 9 0 1 0 20 12"/><path d="M1 1l22 22"/></svg></span>COD-heavy stores</h3>
-          <p>Hide Cash on Delivery on high-value orders to cut return-to-origin losses, or restrict it to the regions where it actually works for you.</p>
-        </div>
-        <div class="uc">
-          <h3><span class="uc-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M2 12h20"/><path d="M12 3a15 15 0 0 1 0 18a15 15 0 0 1 0-18"/></svg></span>International stores</h3>
-          <p>Show or hide payment and shipping methods by country, so every customer sees only the options that make sense for where they are.</p>
-        </div>
-        <div class="uc">
-          <h3><span class="uc-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4v16"/><path d="m3 8 4-4 4 4"/><path d="M17 20V4"/><path d="m21 16-4 4-4-4"/></svg></span>Any store wanting a cleaner checkout</h3>
-          <p>Reorder methods to put your preferred option first, and remove clutter so shoppers reach the checkout button faster.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="testimonial">
-    <div class="wrap">
-      <div class="stars">★★★★★</div>
-      <blockquote>"Life saver."</blockquote>
-      <cite>SH Collection · Pakistan · Shopify App Store</cite>
-    </div>
-  </section>
-
-  <section class="guides">
-    <div class="wrap">
-      <div class="head-row"><div><h2>Guides &amp; tutorials</h2><p>Step-by-step walkthroughs for common setups.</p></div></div>
-      <div class="guides-grid">
-        <div class="guide">
-          <div class="video">
-            <iframe src="https://www.youtube-nocookie.com/embed/FlRaFfLLta0" title="How to hide a payment method in Shopify" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
-          </div>
-          <h3>How to hide a payment method in Shopify</h3>
-        </div>
-        <div class="guide">
-          <div class="video">
-            <iframe src="https://www.youtube-nocookie.com/embed/ZN696xLJML4" title="How to rename a shipping method in Shopify" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
-          </div>
-          <h3>How to rename a shipping method in Shopify</h3>
-        </div>
-        <div class="guide">
-          <div class="video">
-            <iframe src="https://www.youtube-nocookie.com/embed/nQS-WI-ORzA" title="How to build advanced checkout rules with AND/OR logic in Shopify" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
-          </div>
-          <h3>Advanced checkout rules with AND/OR logic</h3>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="pricing" id="pricing">
-    <div class="wrap">
-      <div class="head-row"><div><h2>Pricing</h2><p>Free for rules that always apply. Pro when you need conditions.</p></div></div>
-      <div class="price-card">
-        <div class="amount">Free <em>· Pro $3.99 / month</em></div>
-        <div class="price-note">Pro is $34/year (save 29%), with a 7-day free trial</div>
-        <ul class="price-list">
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> Free: unlimited hide, rename &amp; reorder rules</li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> Free: payment &amp; shipping methods</li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> Pro: 30+ conditions (shipping, cart, country, customer) with AND/OR logic</li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> Live chat &amp; WhatsApp support on every plan</li>
-        </ul>
-        <a href="https://apps.shopify.com/payshift" class="btn btn-primary">Install free</a>
-      </div>
-    </div>
-  </section>
-
-  <section class="faq">
-    <div class="wrap">
-      <div class="head-row"><div><h2>Frequently asked questions</h2><p>Everything you need to know before you install.</p></div></div>
-      <div class="faq-list">
-        {faqs.map((f) => (
-          <details class="faq-item">
-            <summary>{f.q}</summary>
-            <p>{f.a}</p>
-          </details>
-        ))}
-      </div>
-    </div>
-  </section>
-
-  <section class="cta">
-    <div class="wrap">
-      <h2>Clean up your checkout in minutes.</h2>
-      <p>PayShift is free to install. Try it on your store today.</p>
-      <a href="https://apps.shopify.com/payshift" class="btn btn-primary">Get PayShift free</a>
-    </div>
-  </section>
-</Base>
+  </Demo>
+</ProductLayout>

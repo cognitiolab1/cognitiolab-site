@@ -1,5 +1,6 @@
 ---
 import Base from './Base.astro';
+import VideoCard from '../components/VideoCard.astro';
 const { frontmatter } = Astro.props;
 
 const articleSchema = {
@@ -8,16 +9,19 @@ const articleSchema = {
   "headline": frontmatter.title,
   "description": frontmatter.description,
   "datePublished": frontmatter.pubDate,
+  "dateModified": frontmatter.updated ?? frontmatter.pubDate,
   "author": { "@type": "Organization", "name": "CognitioLab" },
   "publisher": { "@type": "Organization", "name": "CognitioLab" },
 };
+const date = new Date(frontmatter.updated ?? frontmatter.pubDate).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' });
 ---
 <Base title={`${frontmatter.title} | CognitioLab`} description={frontmatter.description}>
   <script type="application/ld+json" slot="head" set:html={JSON.stringify(articleSchema)} />
   <article class="article">
-    <a href="/blog" class="back-link">← Back to blog</a>
+    <a href="/blog">All guides</a>
     <h1>{frontmatter.title}</h1>
-    <div class="post-meta">{frontmatter.category}</div>
+    <div class="post-meta">{frontmatter.updated ? `Updated ${date}` : date}</div>
+    {frontmatter.video && <VideoCard {...frontmatter.video} />}
     <slot />
   </article>
 </Base>

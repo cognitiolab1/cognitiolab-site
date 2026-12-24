@@ -2,8 +2,11 @@
 layout: ../../layouts/BlogLayout.astro
 title: How to set a Cash on Delivery fee by order value in Shopify
 description: A flat COD fee can feel too high on small orders and too low on large ones. Here is how to tier your Cash on Delivery fee by cart subtotal in Shopify, with no code.
-category: Payments · Guide
 pubDate: 2026-11-02
+updated: 2026-12-24
+video:
+  id: PLNq9nhohQU
+  title: "Make COD free above a cart total"
 ---
 
 A single flat Cash on Delivery fee is simple, but it rarely fits every order. On a small order it can look out of proportion and put the customer off. On a large order it may not come close to covering what you lose if the parcel is refused.
@@ -38,9 +41,9 @@ Keep the bands simple. Customers don't need to understand the structure, but you
 
 ## How to set it up with ChargeIt
 
-[ChargeIt](/products/chargeit) adds a fee or a discount based on the payment method the customer picks, and it can tier the amount by cart subtotal.
+[ChargeIt](/products/chargeit) adds a fee or a discount based on the payment method the customer picks, and it can tier the amount by cart subtotal. Tiers are part of the Growth plan ($7.99/month), which has a 15-day free trial.
 
-1. **Install ChargeIt** (free) and open it from your Shopify admin.
+1. **Install ChargeIt**, open it from your Shopify admin and start the Growth trial.
 2. **Turn on the payment method selector** for your cart page.
 3. **Create a rule** and choose Cash on Delivery as the payment method.
 4. **Add your tiers** by cart subtotal, with a fee for each band.
@@ -57,4 +60,4 @@ If large orders are simply too risky for COD, you may want to remove the option 
 
 If you'd like a hand setting up your tiers, message us and we'll build the rule for you, free.
 
-[Get ChargeIt, free →](https://apps.shopify.com/chargeit)
+[Install ChargeIt](https://apps.shopify.com/chargeit)

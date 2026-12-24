@@ -5,8 +5,8 @@ import ConsentBanner from '../components/ConsentBanner.astro';
 import '../styles/global.css';
 
 const {
-  title = 'CognitioLab: Practical Shopify apps, built right',
-  description = 'A small studio building focused Shopify apps that solve real merchant problems: PayShift, ChargeIt, GateKeeper and Routify. No bloat, no complexity, real human support.',
+  title = 'CognitioLab: Shopify apps for checkout, pricing and access',
+  description = 'A small studio building focused Shopify apps: PayShift, ChargeIt, GateKeeper, Buy At Your Price and Routify. Free to install, with support from the people who build them.',
   navCta,
 } = Astro.props;
 
@@ -33,12 +33,14 @@ const ogImage = new URL('/assets/og-default.png', Astro.site).href;
   <meta name="twitter:card" content="summary_large_image" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
   <slot name="head" />
 </head>
 <body>
   <Nav cta={navCta} />
-  <slot />
+  <main>
+    <slot />
+  </main>
   <Footer />
   <ConsentBanner />
 </body>

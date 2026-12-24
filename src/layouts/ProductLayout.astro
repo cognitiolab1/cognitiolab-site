@@ -1,0 +1,168 @@
+---
+import Base from './Base.astro';
+import MediaGallery from '../components/MediaGallery.astro';
+import VideoCard from '../components/VideoCard.astro';
+import { getApp, whatsapp } from '../data/apps.js';
+
+const {
+  slug, title, description, schemaDescription, h1, lead, video, images,
+  demo, features, fresh, steps, uses, videos, videosNote, plans, plansNote, faqs, closing, quote,
+} = Astro.props;
+const app = getApp(slug);
+const listed = app.listingName !== app.name;
+
+const appSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'SoftwareApplication',
+  name: app.name,
+  alternateName: app.listingName,
+  applicationCategory: 'BusinessApplication',
+  operatingSystem: 'Shopify',
+  offers: plans.map((p) => ({ '@type': 'Offer', name: p.name, price: p.amount, priceCurrency: 'USD' })),
+  description: schemaDescription,
+  url: app.url,
+  ...(app.reviews && { aggregateRating: { '@type': 'AggregateRating', ratingValue: '5', reviewCount: String(app.reviews) } }),
+};
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+};
+---
+<Base title={title} description={description} navCta={{ label: 'Install free', href: app.url }}>
+  <script type="application/ld+json" slot="head" set:html={JSON.stringify(appSchema)} />
+  <script type="application/ld+json" slot="head" set:html={JSON.stringify(faqSchema)} />
+
+  <header class="prod-hero">
+    <div class="wrap prod-hero-grid">
+      <div>
+        <p class="prod-name"><img src={app.icon} alt="" width="48" height="48" />{app.name}</p>
+        <h1>{h1}</h1>
+        <p class="lead">{lead}</p>
+        <div class="actions">
+          <a href={app.url} class="btn btn-primary">Install free</a>
+          <a href={whatsapp} class="btn btn-quiet">Ask on WhatsApp</a>
+        </div>
+        <p class="prod-listing">
+          {listed && <>On the App Store as “{app.listingName}”. </>}
+          {app.reviews > 0 && <a href={`${app.url}#adp-reviews`}>Rated 5.0 from {app.reviews} reviews</a>}
+        </p>
+      </div>
+      <MediaGallery video={video} images={images} />
+    </div>
+  </header>
+
+  <section class="section section-tint">
+    <div class="wrap split">
+      <div class="split-text">
+        <h2>{demo.title}</h2>
+        <p>{demo.text}</p>
+      </div>
+      <slot name="demo" />
+    </div>
+  </section>
+
+  {fresh && (
+    <section class="section">
+      <div class="wrap">
+        <h2>{fresh.title}</h2>
+        <div class="fresh">
+          {fresh.image && <img src={fresh.image.src} alt={fresh.image.alt} width="1600" height="900" loading="lazy" />}
+          <div class="fresh-items">
+            {fresh.items.map((f) => <div><h3>{f.h}</h3><p>{f.p}</p></div>)}
+          </div>
+        </div>
+      </div>
+    </section>
+  )}
+
+  <section class={`section${fresh ? ' section-ruled' : ''}`}>
+    <div class="wrap aside">
+      <h2>What {app.name} does</h2>
+      <dl class="rows">
+        {features.map((f) => <div><dt>{f.h}{f.plan && <span>{f.plan}</span>}</dt><dd>{f.p}</dd></div>)}
+      </dl>
+    </div>
+  </section>
+
+  <section class="section section-tint">
+    <div class="wrap">
+      <h2>Set it up in three steps</h2>
+      <ol class="steps">
+        {steps.map((s) => <li><h3>{s.h}</h3><p>{s.p}</p></li>)}
+      </ol>
+    </div>
+  </section>
+
+  {videos && (
+    <section class="section">
+      <div class="wrap">
+        <h2>Watch it being set up</h2>
+        <div class={`videos videos-${videos.length}`}>
+          {videos.map((v) => <VideoCard {...v} />)}
+        </div>
+        {videosNote && <p class="section-note">{videosNote} <a href="https://www.youtube.com/@Cognitio_Labs">Open the channel</a></p>}
+      </div>
+    </section>
+  )}
+
+  <section class={`section${videos ? ' section-ruled' : ''}`}>
+    <div class="wrap aside">
+      <h2>Who it’s for</h2>
+      <dl class="rows">
+        {uses.map((u) => <div><dt>{u.h}</dt><dd>{u.p}</dd></div>)}
+      </dl>
+    </div>
+  </section>
+
+  {quote && (
+    <section class="section quote">
+      <div class="wrap">
+        <blockquote>“{quote.text}”</blockquote>
+        <p>{quote.by}</p>
+      </div>
+    </section>
+  )}
+
+  <section class="section section-tint" id="pricing">
+    <div class="wrap">
+      <h2>What it costs</h2>
+      <div class={`plans plans-${plans.length}`}>
+        {plans.map((p) => (
+          <div class="plan">
+            <h3>{p.name}</h3>
+            <p class="plan-price">{p.price}{p.per && <span>{p.per}</span>}</p>
+            <p class="plan-note">{p.note}</p>
+            <dl class="receipt">
+              {p.lines.map(([item, value]) => <div><dt>{item}</dt><dd>{value}</dd></div>)}
+            </dl>
+          </div>
+        ))}
+      </div>
+      <p class="section-note">{plansNote}</p>
+      <a href={app.url} class="btn btn-primary">Install free</a>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap aside">
+      <h2>Questions</h2>
+      <div class="faq">
+        {faqs.map((f) => <details><summary>{f.q}</summary><p>{f.a}</p></details>)}
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-ink">
+    <div class="wrap closing">
+      <div>
+        <h2>{closing}</h2>
+        <p>Stuck on a setup? Message the people who built {app.name}.</p>
+      </div>
+      <div class="actions">
+        <a href={app.url} class="btn btn-light">Install free</a>
+        <a href={`mailto:${app.email}`} class="btn btn-outline">Email us</a>
+      </div>
+    </div>
+  </section>
+</Base>

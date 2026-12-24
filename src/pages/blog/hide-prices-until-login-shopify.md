@@ -2,7 +2,6 @@
 layout: ../../layouts/BlogLayout.astro
 title: How to hide prices until customers log in on Shopify
 description: Selling wholesale or to trade customers? Here is how to show your products to everyone but reveal prices, and Add to Cart, only to customers who have logged in or been approved, with no code.
-category: Access control · Guide
 pubDate: 2026-10-02
 ---
 
@@ -53,4 +52,4 @@ Hiding prices is one use of GateKeeper. The same Lock, Key and Action rules can 
 
 If you'd rather not set it up yourself, message us and we'll build the rule for you, free.
 
-[Get GateKeeper, free →](https://apps.shopify.com/gatekeeper-6)
+[Install GateKeeper](https://apps.shopify.com/gatekeeper-6)

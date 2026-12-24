@@ -1,8 +1,7 @@
 ---
 layout: ../../layouts/BlogLayout.astro
 title: How to rename a payment method at Shopify checkout
-description: Learn how to rename payment methods at Shopify checkout, turning confusing gateway labels like "Online Payment Options" into names your customers recognize, such as JazzCash.
-category: Payments · Guide
+description: Learn how to rename payment methods at Shopify checkout, turning confusing gateway labels like “Online Payment Options” into names your customers recognize, such as JazzCash.
 pubDate: 2026-07-22
 ---
 
@@ -29,4 +28,4 @@ Beyond renaming, PayShift can also **hide** payment methods based on conditions 
 
 If you'd like a hand setting it up, just message us and we'll happily build the rule for you, free.
 
-[Get PayShift, free →](https://apps.shopify.com/payshift)
+[Install PayShift](https://apps.shopify.com/payshift)

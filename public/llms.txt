@@ -1,12 +1,13 @@
 # CognitioLab
 
-> CognitioLab is a small studio building focused Shopify apps for merchants. Four apps are live on the Shopify App Store: PayShift, ChargeIt, GateKeeper and Routify.
+> CognitioLab is a small studio building focused Shopify apps for merchants. Five apps are live on the Shopify App Store: PayShift, ChargeIt, GateKeeper, Buy At Your Price and Routify.
 
 ## Apps
 
-- [PayShift](https://thecognitiolab.com/products/payshift/): Hide, rename and reorder payment and shipping methods at Shopify checkout. The free plan covers unlimited rules that apply to all checkouts. Pro adds 30+ conditions with AND/OR logic for $3.99/month or $34/year, with a 7-day free trial. Admin available in English, Spanish, French, German, Portuguese (Brazil), Italian, Arabic and Turkish. App Store: https://apps.shopify.com/payshift
-- [ChargeIt](https://thecognitiolab.com/products/chargeit/): Add a fee or discount based on the payment method the customer picks, such as a Cash on Delivery fee or a prepaid discount. Shoppers choose on the cart page or in checkout, and prices per method can show on product pages. Free. Admin available in English, Spanish, French, German, Portuguese (Brazil), Italian, Arabic and Turkish. Listed on the App Store as "ChrgIt Payment Method Discount": https://apps.shopify.com/chargeit
-- [GateKeeper](https://thecognitiolab.com/products/gatekeeper/): Lock products, collections, pages, URLs, blog posts, checkout or the whole store, hide prices until login, and choose who gets access. Free. Listed on the App Store as "GK: Hide Price & Lock Products": https://apps.shopify.com/gatekeeper-6
+- [PayShift](https://thecognitiolab.com/products/payshift/): Hide, rename and reorder payment and shipping methods at Shopify checkout. The free plan covers unlimited rules that apply to all checkouts. Pro adds conditions such as cart value, country, city, postcode, products, chosen shipping method and whether a shipping address has been entered, with AND/OR logic, for $3.99/month or $34/year with a 7-day free trial. Admin available in English, Spanish, French, German, Portuguese (Brazil), Italian, Arabic and Turkish. App Store: https://apps.shopify.com/payshift
+- [ChargeIt](https://thecognitiolab.com/products/chargeit/): Add a fee or discount based on the payment method the customer picks, such as a Cash on Delivery fee or a prepaid discount. Free plan: one rule and up to 250 orders a month. Starter: $4.99/month or $41.99/year, unlimited orders and two rules. Growth: $7.99/month or $66.99/year, unlimited rules and conditions. Paid plans have a 15-day free trial. Admin available in English, Spanish, French, German, Portuguese (Brazil), Italian, Arabic and Turkish. Listed on the App Store as "ChrgIt Payment Method Discount": https://apps.shopify.com/chargeit
+- [GateKeeper](https://thecognitiolab.com/products/gatekeeper/): Hide prices, lock products, collections, pages or the whole store, and block checkout for anyone who isn't approved. Access by login, customer tag, email, email domain, passcode, secret link or country. Free. Listed on the App Store as "GK: Hide Price, Lock Wholesale": https://apps.shopify.com/gatekeeper-6
+- [Buy At Your Price](https://thecognitiolab.com/products/buy-at-your-price/): Let shoppers name their own price or donation amount on the product page, inside a minimum and maximum the merchant sets. Free. App Store: https://apps.shopify.com/buy-at-your-price
 - [Routify](https://thecognitiolab.com/products/routify/): Manage 301 redirects, find and fix 404 errors, import redirects by CSV and scan for broken links. Free. App Store: https://apps.shopify.com/routify-seo-redirect
 
 ## Guides
@@ -20,7 +21,12 @@
 - [COD fee or prepaid discount: which should your Shopify store use?](https://thecognitiolab.com/blog/cod-fee-vs-prepaid-discount-shopify/)
 - [How to hide prices until customers log in on Shopify](https://thecognitiolab.com/blog/hide-prices-until-login-shopify/)
 - [How to give VIP customers early access to a product launch on Shopify](https://thecognitiolab.com/blog/early-access-product-launch-shopify/)
+- [How to hide Apple Pay and Google Pay until the shopper enters an address on Shopify](https://thecognitiolab.com/blog/hide-express-checkout-until-address-shopify/)
+- [How to offer Cash on Delivery only in certain cities on Shopify](https://thecognitiolab.com/blog/cash-on-delivery-certain-cities-shopify/)
+- [How to hide a shipping rate when local delivery is available on Shopify](https://thecognitiolab.com/blog/hide-shipping-rate-when-local-delivery-available-shopify/)
+- [How to let customers pay what they want on Shopify](https://thecognitiolab.com/blog/pay-what-you-want-shopify/)
 
 ## Contact
 
-- Email: cognitiolab1@gmail.com
+- Email: support@thecognitiolab.com
+- WhatsApp: https://wa.me/923045711724

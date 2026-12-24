@@ -1,55 +1,43 @@
 ---
-// Shopify-style media gallery: main viewer (video first if provided, then screenshots) + thumbnail strip.
-// Props: video (optional) = { id, title }; images = [{ src, alt }]
+// Main viewer (video first if provided, then screenshots) and a thumbnail strip.
+// Props: video (optional) = { id, title, poster }; images = [{ src, alt }]
 const { video = null, images = [] } = Astro.props;
-const ytThumb = (id) => `https://i.ytimg.com/vi/${id}/hqdefault.jpg`;
 ---
 <div class="media-gallery" data-gallery>
   <div class="media-stage">
     {video && (
-      <div class="media-item media-video is-active" data-item="0" data-video-id={video.id} data-video-title={video.title}>
-        <button
-          class="video-facade"
-          data-open-lightbox
-          style={`background-image:url(${ytThumb(video.id)})`}
-          aria-label={`Play video: ${video.title}`}
-        >
-          <span class="play-btn" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
-          </span>
+      <div class="media-item media-video is-active" data-item data-video-id={video.id} data-video-title={video.title}>
+        <button type="button" class="media-open" data-open-lightbox aria-label={`Play video: ${video.title}`}>
+          <img src={video.poster} alt="" width="1600" height="900" />
+          <span class="play-btn" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span>
         </button>
       </div>
     )}
     {images.map((img, i) => (
-      <div class={`media-item${!video && i === 0 ? ' is-active' : ''}`} data-item={video ? i + 1 : i}>
-        <img src={img.src} alt={img.alt} loading="lazy" width="1600" height="900" data-open-lightbox />
+      <div class={`media-item${!video && i === 0 ? ' is-active' : ''}`} data-item>
+        <button type="button" class="media-open" data-open-lightbox aria-label={`Enlarge: ${img.alt}`}>
+          <img src={img.src} alt={img.alt} loading="lazy" width="1600" height="900" />
+        </button>
       </div>
     ))}
-    <button class="media-arrow prev" data-prev aria-label="Previous">&#8249;</button>
-    <button class="media-arrow next" data-next aria-label="Next">&#8250;</button>
   </div>
 
   <div class="media-thumbs" data-thumbs>
     {video && (
-      <button class="thumb thumb-video is-active" data-thumb="0" aria-label="Video">
-        <img src={ytThumb(video.id)} alt="" loading="lazy" />
-        <span class="thumb-play" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
-        </span>
-      </button>
+      <button type="button" class="thumb is-active" data-thumb aria-label="Video"><img src={video.poster} alt="" width="88" height="50" /></button>
     )}
     {images.map((img, i) => (
-      <button class={`thumb${!video && i === 0 ? ' is-active' : ''}`} data-thumb={video ? i + 1 : i} aria-label={`Screenshot ${i + 1}`}>
-        <img src={img.src} alt="" loading="lazy" />
+      <button type="button" class={`thumb${!video && i === 0 ? ' is-active' : ''}`} data-thumb aria-label={`Screenshot ${i + 1}: ${img.alt}`}>
+        <img src={img.src} alt="" loading="lazy" width="88" height="50" />
       </button>
     ))}
   </div>
 
-  <div class="lightbox" data-lightbox>
-    <button class="lightbox-close" data-lb-close aria-label="Close">&times;</button>
-    <button class="lightbox-arrow prev" data-lb-prev aria-label="Previous">&#8249;</button>
-    <button class="lightbox-arrow next" data-lb-next aria-label="Next">&#8250;</button>
+  <div class="lightbox" data-lightbox role="dialog" aria-modal="true" aria-label="Screenshots">
+    <button type="button" class="lightbox-close" data-lb-close>Close</button>
     <div class="lightbox-content" data-lb-content></div>
+    <button type="button" class="lb-prev" data-lb-prev>Previous</button>
+    <button type="button" class="lb-next" data-lb-next>Next</button>
   </div>
 </div>
 
@@ -58,8 +46,6 @@ const ytThumb = (id) => `https://i.ytimg.com/vi/${id}/hqdefault.jpg`;
     const items = Array.from(g.querySelectorAll('[data-item]'));
     const thumbs = Array.from(g.querySelectorAll('[data-thumb]'));
     const thumbsWrap = g.querySelector('[data-thumbs]');
-    const prevBtn = g.querySelector('[data-prev]');
-    const nextBtn = g.querySelector('[data-next]');
     const videoItem = g.querySelector('.media-video');
     let idx = 0;
 
@@ -73,8 +59,6 @@ const ytThumb = (id) => `https://i.ytimg.com/vi/${id}/hqdefault.jpg`;
       }
     }
 
-    prevBtn && prevBtn.addEventListener('click', () => show(idx - 1));
-    nextBtn && nextBtn.addEventListener('click', () => show(idx + 1));
     thumbs.forEach((t, j) => t.addEventListener('click', () => show(j)));
 
     // Lightbox: opens screenshots at full size, and plays the video large.
@@ -84,6 +68,7 @@ const ytThumb = (id) => `https://i.ytimg.com/vi/${id}/hqdefault.jpg`;
     const lbPrev = g.querySelector('[data-lb-prev]');
     const lbNext = g.querySelector('[data-lb-next]');
     let lbIdx = 0;
+    let opener = null;
 
     function renderLightbox(i) {
       lbIdx = (i + items.length) % items.length;
@@ -112,15 +97,18 @@ const ytThumb = (id) => `https://i.ytimg.com/vi/${id}/hqdefault.jpg`;
     }
 
     function openLightbox(i) {
+      opener = document.activeElement;
       renderLightbox(i);
       lb.classList.add('is-open');
       document.body.style.overflow = 'hidden';
+      lbClose.focus();
     }
 
     function closeLightbox() {
       lb.classList.remove('is-open');
       lbContent.innerHTML = '';
       document.body.style.overflow = '';
+      if (opener) opener.focus();
     }
 
     g.querySelectorAll('[data-open-lightbox]').forEach((el) => {
@@ -136,6 +124,14 @@ const ytThumb = (id) => `https://i.ytimg.com/vi/${id}/hqdefault.jpg`;
       if (e.key === 'Escape') closeLightbox();
       if (e.key === 'ArrowLeft') renderLightbox(lbIdx - 1);
       if (e.key === 'ArrowRight') renderLightbox(lbIdx + 1);
+      if (e.key === 'Tab') {
+        const stops = [lbClose, ...lbContent.querySelectorAll('iframe'), lbPrev, lbNext];
+        const last = e.shiftKey ? stops[0] : stops[stops.length - 1];
+        if (document.activeElement === last) {
+          e.preventDefault();
+          (e.shiftKey ? stops[stops.length - 1] : stops[0]).focus();
+        }
+      }
     });
   });
 </script>
