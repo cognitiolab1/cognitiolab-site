@@ -2,6 +2,15 @@
 import Base from '../layouts/Base.astro';
 import { apps, supportEmail, totalReviews, whatsapp } from '../data/apps.js';
 
+// The hero shows each app as one plain rule, then plays what the rule does.
+const rules = {
+  payshift: ['If the order is over $500,', 'hide Cash on Delivery.'],
+  chargeit: ['If they pay by card,', 'take 5% off.'],
+  gatekeeper: ['If they aren’t a wholesale customer,', 'hide the price.'],
+  'buy-at-your-price': ['If they offer less than $40,', 'ask for more.'],
+  routify: ['If they follow an old link,', 'send them to the right page.'],
+};
+
 const orgSchema = {
   '@context': 'https://schema.org',
   '@type': 'Organization',
@@ -19,71 +28,78 @@ const orgSchema = {
   <header class="home-hero">
     <div class="wrap home-hero-grid">
       <div>
-        <h1>Small Shopify apps that fix real store problems.</h1>
-        <p class="home-lead">Control your checkout, charge for cash on delivery, hide prices, let shoppers name theirs and fix broken links.</p>
+        <h1>Shopify apps that fix real store problems.</h1>
+        <p class="home-lead">Set simple rules for payments, prices and access. Every app is free to install.</p>
         <div class="actions">
           <a href="#apps" class="btn btn-primary">See the apps</a>
           <a href={whatsapp} class="btn btn-quiet">Ask on WhatsApp</a>
         </div>
-        <p class="home-rating">Rated 5.0 across {totalReviews} App Store reviews of our apps</p>
+        <p class="home-rating">
+          <span class="stars" aria-hidden="true">{[1, 2, 3, 4, 5].map(() => <svg viewBox="0 0 20 20" width="18" height="18" fill="currentColor"><path d="m10 1.6 2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.600 7.700l5.800-.8z"/></svg>)}</span>
+          Rated 5.0 across {totalReviews} App Store reviews
+        </p>
       </div>
 
       <div id="hero-showcase">
-        <div class="hero-tabs">
+        <div class="hero-stage">
           {apps.map((app, i) => (
-            <button type="button" class:list={['hero-tab', { active: i === 0 }]} aria-controls={`hero-panel-${i}`} aria-pressed={i === 0 ? 'true' : 'false'} aria-label={app.name} title={app.name}>
-              <img src={app.icon} alt="" width="36" height="36" />
-            </button>
-          ))}
-          <button type="button" class="hero-pause" id="hero-pause">Pause</button>
-        </div>
-
-        <div class="hero-panels">
-          {apps.map((app, i) => (
-            <div class:list={['hero-panel', { active: i === 0 }]} id={`hero-panel-${i}`}>
+            <div class:list={['hero-panel', 'done', { active: i === 0 }]} id={`hero-panel-${i}`}>
+              <p class="hero-rule"><span>{rules[app.slug][0]}</span> <span class="then">{rules[app.slug][1]}</span></p>
               {app.slug === 'payshift' && (
                 <div class="mock">
                   <div class="mock-head"><span>Payment</span><span>Order total $640.00</span></div>
-                  <div class="mock-row"><span class="radio on"></span><div><b>JazzCash</b><small>Renamed from “Online Payment Options”</small></div></div>
-                  <div class="mock-row"><span class="radio"></span><div><b>Credit card</b><small>Moved up the list</small></div></div>
-                  <div class="mock-row off"><span class="radio"></span><div><b>Cash on Delivery</b><small>Order is over $500</small></div><em class="warn">Hidden</em></div>
+                  <div class="mock-row"><span class="radio on"></span><div><b>Credit card</b></div></div>
+                  <div class="mock-row"><span class="radio"></span><div><b>JazzCash</b></div></div>
+                  <div class="mock-row changes"><span class="radio"></span><div><b class="strikes">Cash on Delivery</b></div><em class="warn now">Hidden</em></div>
                 </div>
               )}
               {app.slug === 'chargeit' && (
                 <div class="mock">
-                  <div class="mock-head"><span>How do you plan to pay?</span><span>Cart $640.00</span></div>
-                  <div class="mock-row"><span class="radio on"></span><div><b>Credit card</b><small>5% off for paying upfront</small></div><em class="good">−$32.00</em></div>
-                  <div class="mock-row"><span class="radio"></span><div><b>Cash on Delivery</b><small>3% handling fee</small></div><em>+$19.20</em></div>
-                  <div class="mock-total"><span>Total with card</span><span>$608.00</span></div>
+                  <div class="mock-head"><span>How do you plan to pay?</span><span>Cart $120.00</span></div>
+                  <div class="mock-row"><span class="radio"></span><div><b>Cash on Delivery</b></div></div>
+                  <div class="mock-row changes"><span class="swap"><span class="radio was"></span><span class="radio on now"></span></span><div><b>Credit card</b></div><em class="good now">−$6.00</em></div>
+                  <div class="mock-total"><span>Total</span><span class="swap"><span class="was" aria-hidden="true">$120.00</span><span class="now">$114.00</span></span></div>
                 </div>
               )}
               {app.slug === 'gatekeeper' && (
                 <div class="mock">
-                  <div class="mock-head"><span>Classic Leather Bag</span><span>Wholesale collection</span></div>
-                  <div class="mock-row"><div><b>Visitor</b><small>Price and Add to cart hidden</small></div><em class="warn">Log in to see price</em></div>
-                  <div class="mock-row"><div><b>Approved wholesale customer</b><small>Price and Add to cart shown</small></div><em>$48.00</em></div>
-                  <div class="mock-row"><div><b>Visitor with a direct cart link</b><small>Shopify refuses the order</small></div><em class="warn">Blocked</em></div>
+                  <div class="mock-head"><span>Product page</span><span>Not logged in</span></div>
+                  <div class="mock-row changes"><div><b>Classic Leather Bag</b><small>Wholesale collection</small></div><em class="swap"><span class="was" aria-hidden="true">$48.00</span><span class="warn now">Price hidden</span></em></div>
+                  <div class="swap swap-block"><div class="mock-button was" aria-hidden="true">Add to cart</div><div class="mock-button is-off now">Log in to see the price</div></div>
                 </div>
               )}
               {app.slug === 'buy-at-your-price' && (
                 <div class="mock">
-                  <div class="mock-head"><span>Handmade Lamp</span><span>Listed at $60.00</span></div>
-                  <p class="mock-label">Name your price</p>
-                  <div class="price-field"><span>$</span><b>45.00</b></div>
-                  <p class="mock-message">Suggested $50, minimum $40, maximum $80</p>
-                  <div class="mock-button">Add to cart</div>
+                  <div class="mock-head"><span>Handmade Lamp</span><span>Name your price</span></div>
+                  <div class="price-field"><span>$</span><b>25.00</b></div>
+                  <div class="swap swap-block"><p class="mock-message was" aria-hidden="true">Suggested $50, minimum $40</p><p class="mock-message bad now">Please enter at least $40.</p></div>
+                  <div class="swap swap-block"><div class="mock-button was" aria-hidden="true">Add to cart</div><div class="mock-button is-off now">Add to cart</div></div>
                 </div>
               )}
               {app.slug === 'routify' && (
                 <div class="mock">
-                  <div class="mock-head"><span>404 log</span><span>3 broken links</span></div>
-                  <div class="mock-row"><div class="path"><b>/collections/summer-sale</b><small>Now goes to /collections/sale</small></div><em class="good">Fixed</em></div>
-                  <div class="mock-row"><div class="path"><b>/products/blue-shirt-old</b><small>Now goes to /products/blue-shirt</small></div><em class="good">Fixed</em></div>
-                  <div class="mock-row"><div class="path"><b>/pages/about-us-2</b><small>No redirect yet</small></div><em class="warn">404</em></div>
+                  <div class="mock-head"><span>Shopper’s visit</span></div>
+                  <div class="mock-row"><div class="path"><b>/products/blue-shirt-old</b><small>The link they followed</small></div></div>
+                  <div class="mock-row changes"><div class="swap path"><span class="was" aria-hidden="true"><b>Page not found</b><small>The visit ends here</small></span><span class="now"><b>/products/blue-shirt</b><small>The page they wanted</small></span></div><em class="swap"><span class="warn was" aria-hidden="true">404</span><span class="good now">301</span></em></div>
+                  <div class="swap swap-block"><p class="mock-message was" aria-hidden="true">Added to your 404 log</p><p class="mock-message good now">Redirect working</p></div>
                 </div>
               )}
-              <p class="hero-caption">{app.does}. <a href={`/products/${app.slug}`} class="text-link">See {app.name}</a></p>
+              <a href={`/products/${app.slug}`} class="btn btn-light">See {app.name}</a>
             </div>
+          ))}
+          <button type="button" class="hero-pause" id="hero-pause" aria-label="Pause">
+            <svg class="icon-pause" viewBox="0 0 20 20" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M5 4h3.500v12H5zM11.500 4H15v12h-3.500z"/></svg>
+            <svg class="icon-play" viewBox="0 0 20 20" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M6 3.500v13l10.500-6.500z"/></svg>
+          </button>
+        </div>
+
+        <div class="hero-tabs">
+          {apps.map((app, i) => (
+            <button type="button" class:list={['hero-tab', { active: i === 0 }]} aria-controls={`hero-panel-${i}`} aria-pressed={i === 0 ? 'true' : 'false'}>
+              <span class="hero-bar" aria-hidden="true"></span>
+              <img src={app.icon} alt="" width="32" height="32" />
+              <span>{app.name}</span>
+            </button>
           ))}
         </div>
       </div>
@@ -104,10 +120,20 @@ const orgSchema = {
       let resume = null;
       let held = false;
       let paused = reduced;
+      let acting = null;
+
+      // Show the page before the rule, then what the rule changes.
+      function act(panel) {
+        if (reduced) return;
+        clearTimeout(acting);
+        panel.classList.remove('done');
+        acting = setTimeout(function () { panel.classList.add('done'); }, 1600);
+      }
 
       function show(i) {
         if (i === current) return;
         const leaving = panels[current];
+        leaving.classList.add('done');
         current = i;
         tabs.forEach(function (tab, n) {
           tab.classList.toggle('active', n === i);
@@ -116,15 +142,18 @@ const orgSchema = {
         panels.forEach(function (panel, n) {
           panel.classList.toggle('active', n === i);
         });
+        act(panels[i]);
         leaving.classList.add('leaving');
         setTimeout(function () { leaving.classList.remove('leaving'); }, 450);
       }
       function stop() {
         clearInterval(timer);
         timer = null;
+        hero.classList.remove('running');
       }
       function start() {
         if (timer || held || resume || paused) return;
+        hero.classList.add('running');
         timer = setInterval(function () { show((current + 1) % tabs.length); }, DELAY);
       }
       function hold() {
@@ -135,7 +164,10 @@ const orgSchema = {
         held = false;
         start();
       }
-      function label() { pause.textContent = paused ? 'Play' : 'Pause'; }
+      function label() { 
+        pause.setAttribute('aria-label', paused ? 'Play' : 'Pause');
+        pause.classList.toggle('is-paused', paused);
+      }
 
       tabs.forEach(function (tab, i) {
         tab.addEventListener('click', function () {
@@ -166,6 +198,7 @@ const orgSchema = {
       hero.addEventListener('focusout', release);
 
       label();
+      act(panels[0]);
       start();
     })();
   </script>
